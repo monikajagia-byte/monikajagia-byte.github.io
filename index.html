@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monika Jagia — Engineering &amp; Quality Engineering Leadership</title>
+  <style>
+    :root {
+      --navy: #1b365d;
+      --navy-dark: #10233f;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    a { color: var(--navy); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--navy);
+      letter-spacing: 0.02em;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    nav a { color: var(--slate); font-weight: 500; }
+    nav a:hover { color: var(--navy); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #ffffff;
+      padding: 64px 24px;
+    }
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.15;
+    }
+    .hero p {
+      margin: 0 0 24px;
+      max-width: 720px;
+      color: #e2e8f0;
+      font-size: 1.05rem;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none !important;
+    }
+    .btn-primary { background: #ffffff; color: var(--navy); }
+    .btn-secondary { border: 1px solid rgba(255,255,255,0.45); color: #ffffff; }
+
+    /* Metrics */
+    .metrics {
+      max-width: 1080px;
+      margin: -28px auto 0;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .metric-val { font-size: 1.55rem; font-weight: 700; color: var(--navy); }
+    .metric-lbl { font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
+
+    section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 56px 24px 0;
+    }
+    h2 {
+      font-size: 1.55rem;
+      color: var(--navy);
+      margin: 0 0 8px;
+    }
+    .section-sub { color: var(--muted); margin: 0 0 24px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .role-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .role-title { font-weight: 700; color: var(--navy); }
+    .role-dates { font-size: 0.86rem; color: var(--muted); }
+    ul { margin: 8px 0 0; padding-left: 18px; }
+    li { margin-bottom: 6px; color: var(--slate); }
+
+    /* Blog */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--slate);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .filter-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .post-title { font-size: 1.12rem; font-weight: 700; color: #0f172a; margin: 0 0 8px; }
+    .post-excerpt { color: var(--slate); font-size: 0.94rem; margin: 0 0 14px; }
+    .read-btn {
+      align-self: flex-start;
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--navy);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .read-btn:hover { text-decoration: underline; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 100;
+      padding: 24px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; align-items: flex-start; justify-content: center; }
+    .modal {
+      background: var(--surface);
+      max-width: 760px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 30px;
+      margin-top: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .close-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .modal-body p { color: var(--slate); }
+    .modal-body h4 { color: var(--navy); margin: 18px 0 6px; }
+
+    footer {
+      max-width: 1080px;
+      margin: 56px auto 40px;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">MONIKA JAGIA</div>
+      <nav>
+        <a href="#experience">Experience</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#blog">QA Blog</a>
+        <a href="#recognition">Recognition</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="max-width:none; padding-top:64px;">
+    <div class="hero-inner">
+      <span class="eyebrow">Engineering &amp; Quality Engineering Leadership</span>
+      <h1>Scaling High-Reliability Platforms, CoEs &amp; AI-Native QA</h1>
+      <p>
+        Nearly 20 years leading global engineering, test architecture, shift-left CI/CD governance, and
+        quality transformation across Intel, Fortanix, Cisco, and IBM. M.Tech Gold Medalist, IEEE ISSRE
+        published author, CSM&reg;, CSPO&reg;, CCNA, and CCNP.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#blog">Read QA Engineering Notes</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/monika-jagia-80b9392a/" target="_blank" rel="noopener">LinkedIn Profile</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="metrics">
+    <div class="metric-card">
+      <div class="metric-val">+40%</div>
+      <div class="metric-lbl">Validation efficiency via Jenkins shift-left gates</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">-30%</div>
+      <div class="metric-lbl">Shorter dev cycles &amp; lower defect rates</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">2 CoEs</div>
+      <div class="metric-lbl">Testing &amp; Automation CoEs founded at Cisco</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">IEEE ISSRE</div>
+      <div class="metric-lbl">Peer-reviewed ODC &amp; defect-detection author</div>
+    </div>
+  </div>
+
+  <section id="experience">
+    <h2>Leadership Experience</h2>
+    <p class="section-sub">Multi-site execution, release governance, and hands-on quality architecture.</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="role-head">
+          <div class="role-title">Senior Engineering Manager — Intel Corporation</div>
+          <div class="role-dates">Mar 2022 – Nov 2026</div>
+        </div>
+        <ul>
+          <li>Owned quality, validation, and release readiness for P4 programmable networking and data-center IPU stacks.</li>
+          <li>Built Jenkins commit and nightly shift-left gates, improving validation efficiency by 40% and cutting cycle time by 30%.</li>
+          <li>Embedded Claude Code, Cursor, GitHub Copilot, MCP servers (Git/Jira), and REST API simulation tools.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="role-head">
+          <div class="role-title">Senior Engineering Quality Manager — Fortanix</div>
+          <div class="role-dates">Oct 2021 – Mar 2022</div>
+        </div>
+        <ul>
+          <li>Owned quality strategy for confidential computing, HSM, key lifecycle (BYOK/HYOK/EKM), and FIPS validation.</li>
+          <li>Validated DevSecOps CI/CD secret retrieval, signing, and Kubernetes/container security workflows.</li>
+          <li>Reduced overall defects by 30% through risk-based testing and stricter release criteria.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="role-head">
+          <div class="role-title">Senior Engineering Manager (QA) — Cisco Systems</div>
+          <div class="role-dates">Sep 2010 – Oct 2021</div>
+        </div>
+        <ul>
+          <li>Progressed across five roles over 11 years; founded Testing and Automation Centers of Excellence (TCoE, ACoE).</li>
+          <li>Reskilled manual testers into automation engineers and governed release go/no-go readiness.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="role-head">
+          <div class="role-title">Software Engineer (QA) &amp; Academic Roots</div>
+          <div class="role-dates">IBM &amp; NIT Kurukshetra</div>
+        </div>
+        <ul>
+          <li>IBM (Jun 2007 – Aug 2010): Enterprise functional, regression, and defect-analytics workflows.</li>
+          <li>NIT Kurukshetra: Associate Professor engagements (Jun 2004 – 2005; Jun 2006 – May 2007).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="capabilities">
+    <h2>Core QA &amp; Engineering Capabilities</h2>
+    <p class="section-sub">Practical frameworks connecting test engineering to DORA, security, and customer trust.</p>
+    <div class="grid-2">
+      <div class="card">
+        <strong>Automation &amp; Frameworks</strong>
+        <p class="post-excerpt">Playwright, Selenium, PyTest, Robot Framework, Python, REST API simulation/mocking, coverage enforcement (gcov/lcov, pytest-cov).</p>
+      </div>
+      <div class="card">
+        <strong>CI/CD, Security &amp; Governance</strong>
+        <p class="post-excerpt">Jenkins, GitHub Actions, Docker, Kubernetes, risk-based &amp; model-based testing, RCA, defect escape rate, Change Failure Rate, DORA metrics.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog">
+    <h2>QA Engineering Blog</h2>
+    <p class="section-sub">Essays on shift-left validation, AI-assisted triage, defect taxonomy, and security QA.</p>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Posts</button>
+      <button class="filter-btn" data-filter="ai-qe">AI-Native QE</button>
+      <button class="filter-btn" data-filter="ci-cd">CI/CD &amp; Strategy</button>
+      <button class="filter-btn" data-filter="security">Security &amp; Metrics</button>
+    </div>
+    <div class="grid-2" id="posts-grid"></div>
+  </section>
+
+  <section id="recognition">
+    <h2>Education, Certifications &amp; Honors</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Education:</strong> M.Tech in Computer Science (Gold Medalist), Banasthali Vidyapith (2007); B.Tech in Computer Science, Kurukshetra University (2004).</li>
+        <li><strong>Certifications:</strong> CSM&reg;, CSPO&reg;, Cisco CCNP &amp; CCNA Routing &amp; Switching, SCJP.</li>
+        <li><strong>Publications &amp; Awards:</strong> IEEE ISSRE (2009, 2010) on ODC and defect detection; Intel DRA/GRA, Cisco CEO Pioneer Awards, IBM Star &amp; Bravo Awards.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div>
+      <strong>Monika Jagia</strong> &middot; Bengaluru, India &middot;
+      <a href="mailto:monika.jagia@gmail.com">monika.jagia@gmail.com</a> &middot; +91-9845910054
+    </div>
+    <div>
+      <a href="https://www.linkedin.com/in/monika-jagia-80b9392a/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-top">
+        <div>
+          <span class="tag" id="modal-tag"></span>
+          <h3 id="modal-title" style="margin:0; color:var(--navy);"></h3>
+        </div>
+        <button class="close-btn" id="close-modal">Close</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    const POSTS = [
+      {
+        id: "shift-left-gates",
+        category: "ci-cd",
+        tag: "CI/CD & Strategy",
+        title: "Designing Shift-Left Quality Gates That Don't Stall Releases",
+        excerpt: "How tiered commit, nightly, and release-candidate checks cut cycle times without trading away defect containment.",
+        body: [
+          "<p>Many organizations fail at shift-left testing because they try to run every heavy suite on every pull request. The result is flaky pipelines, alert fatigue, and engineers bypassing checks.</p>",
+          "<h4>A Three-Tier Gate Model</h4>",
+          "<p><strong>1. Commit &amp; PR tier:</strong> Fast lint, unit tests, static checks, and targeted contract mocks so feedback stays under minutes.</p>",
+          "<p><strong>2. Nightly regression tier:</strong> Broader API, integration, and model-based scenarios with deterministic fixtures.</p>",
+          "<p><strong>3. Release go/no-go tier:</strong> End-to-end soak, security/dependency verification, and DORA/escape-rate review.</p>"
+        ]
+      },
+      {
+        id: "ai-assisted-triage",
+        category: "ai-qe",
+        tag: "AI-Native QE",
+        title: "Practical AI-Native QE: MCP Servers, Mocking & Failure Triage",
+        excerpt: "Where coding assistants and context integrations actually save engineering hours—and where human review remains non-negotiable.",
+        body: [
+          "<p>AI coding assistants accelerate boilerplate test authoring, but real leverage in enterprise QA comes from reducing context switching across logs, tickets, and environments.</p>",
+          "<h4>High-ROI Patterns</h4>",
+          "<p>Pair deterministic REST/API simulation with MCP-connected workflows to group duplicate failures before human triage starts.</p>",
+          "<p>Treat generated assertions as drafts: verify boundary conditions, concurrency assumptions, and security invariants explicitly.</p>"
+        ]
+      },
+      {
+        id: "odc-release-governance",
+        category: "security",
+        tag: "Security & Metrics",
+        title: "Using ODC & Risk-Based Testing for Security-Sensitive Platforms",
+        excerpt: "Moving past raw bug counts to classify defect origins, tighten release criteria, and protect high-trust systems.",
+        body: [
+          "<p>Raw defect counts reward teams for filing minor issues while hiding systemic blind spots. Orthogonal Defect Classification (ODC) helps leaders ask whether failures stem from requirements ambiguity, interface contracts, or environment drift.</p>",
+          "<h4>Executive Readout</h4>",
+          "<p>Combine defect-escape trends with Change Failure Rate and recovery time so leadership sees both velocity and resilience.</p>"
+        ]
+      },
+      {
+        id: "tcoe-to-embedded-qe",
+        category: "ci-cd",
+        tag: "CI/CD & Strategy",
+        title: "Evolving a TCoE/ACoE Without Losing Shared Standards",
+        excerpt: "Balancing centralized automation frameworks and upskilling with embedded product-team ownership.",
+        body: [
+          "<p>Centers of Excellence work best when they act as capability multipliers—publishing golden templates, reusable harnesses, and training paths—rather than becoming ticket queues.</p>",
+          "<h4>Reskilling Manual Teams</h4>",
+          "<p>Invest in structured Python, API, and framework mentorship alongside clear career ladders so experienced testers own modern automation.</p>"
+        ]
+      }
+    ];
+
+    const grid = document.getElementById("posts-grid");
+    const modalBackdrop = document.getElementById("modal-backdrop");
+    const modalTitle = document.getElementById("modal-title");
+    const modalTag = document.getElementById("modal-tag");
+    const modalBody = document.getElementById("modal-body");
+
+    function renderPosts(filter) {
+      const items = filter === "all" ? POSTS : POSTS.filter(p => p.category === filter);
+      grid.innerHTML = items.map(p => `
+        <article class="post-card">
+          <div>
+            <span class="tag">${p.tag}</span>
+            <h3 class="post-title">${p.title}</h3>
+            <p class="post-excerpt">${p.excerpt}</p>
+          </div>
+          <button class="read-btn" data-id="${p.id}">Read article &rarr;</button>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderPosts(btn.dataset.filter);
+      });
+    });
+
+    grid.addEventListener("click", e => {
+      const btn = e.target.closest(".read-btn");
+      if (!btn) return;
+      const post = POSTS.find(p => p.id === btn.dataset.id);
+      if (!post) return;
+      modalTag.textContent = post.tag;
+      modalTitle.textContent = post.title;
+      modalBody.innerHTML = post.body.join("");
+      modalBackdrop.classList.add("open");
+    });
+
+    document.getElementById("close-modal").addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", e => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    renderPosts("all");
+  </script>
+</body>
+</html>
